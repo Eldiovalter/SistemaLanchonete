@@ -1,0 +1,165 @@
+/* ===== ESTILOS DO MENU - ADICIONE AO SEU style.css ===== */
+
+/* ROOT DO MENU */
+.root-pane {
+    -fx-background-color: #f5f5f5;
+}
+
+/* ===== HEADER ===== */
+.header-top {
+    -fx-background-color: linear-gradient(to right, #FF6B6B, #FF8E53);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);
+}
+
+.header-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.btn-logout {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-border-color: white;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+}
+
+.btn-logout:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.35);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    -fx-background-color: #2C3E50;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 2, 0);
+}
+
+.sidebar-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #95a5a6;
+    -fx-padding: 5 0 5 0;
+}
+
+.sidebar-separator {
+    -fx-background-color: #34495e;
+    -fx-padding: 0 0 10 0;
+}
+
+.btn-menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 15px;
+    -fx-padding: 14 18 14 18;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.btn-menu-item:hover {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.btn-menu-item:pressed {
+    -fx-background-color: #1abc9c;
+}
+
+.btn-logout-sidebar {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 14 18 14 18;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-logout-sidebar:hover {
+    -fx-background-color: #c0392b;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    -fx-background-color: #f5f5f5;
+}
+
+.content-title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+    -fx-padding: 0 0 5 0;
+}
+
+.content-subtitle {
+    -fx-font-size: 17px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* ===== MENU CARDS ===== */
+.menu-card-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.menu-card-button:hover {
+    -fx-background-color: transparent;
+}
+
+.menu-card-button:pressed {
+    -fx-background-color: transparent;
+}
+
+.menu-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 12, 0, 0, 3);
+    -fx-min-width: 240px;
+    -fx-max-width: 240px;
+    -fx-min-height: 200px;
+    -fx-max-height: 200px;
+}
+
+.menu-card-button:hover .menu-card {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(255,107,107,0.4), 18, 0, 0, 6);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.menu-card-icon {
+    -fx-font-size: 60px;
+    -fx-padding: 0 0 10 0;
+    -fx-alignment: CENTER;
+}
+
+.menu-card-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+    -fx-padding: 0 0 8 0;
+    -fx-alignment: CENTER;
+}
+
+.menu-card-desc {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-wrap-text: true;
+    -fx-max-width: 200px;
+}

@@ -1,0 +1,710 @@
+/* ============================================
+   ESTILOS GLOBAIS - style.css
+   TEMA: BRANCO E LIMPO
+   ============================================ */
+
+/* RAIZ - Branco puro */
+.root {
+    -fx-background-color: #ffffff;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+/* ============================================
+   TELAS LOGIN E GERAL
+   ============================================ */
+
+.root-pane {
+    -fx-background-color: #ffffff;
+}
+
+/* HEADER */
+.header-top {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 15 20 15 20;
+}
+
+.header-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+/* SIDEBAR */
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 1 0 0;
+    -fx-min-width: 240px;
+    -fx-pref-width: 240px;
+}
+
+.sidebar-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #666666;
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-padding: 5 0 5 0;
+}
+
+.sidebar-separator {
+    -fx-padding: 0 0 10 0;
+}
+
+.sidebar-separator .line {
+    -fx-stroke: #e0e0e0;
+}
+
+/* ============================================
+   LABELS
+   ============================================ */
+
+.app-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.app-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #888888;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.label-field {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.status-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #d32f2f;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.footer-label {
+    -fx-font-size: 10px;
+    -fx-text-fill: #999999;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.info-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #666666;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.info-label-detail {
+    -fx-font-size: 10px;
+    -fx-text-fill: #888888;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.content-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-padding: 0 0 8 0;
+}
+
+.content-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #888888;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+/* ============================================
+   INPUTS (TextFields, PasswordFields)
+   ============================================ */
+
+.input-field {
+    -fx-font-size: 13px;
+    -fx-padding: 12 15 12 15;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.input-field:focused {
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 2;
+    -fx-background-color: #ffffff;
+}
+
+.input-field .text {
+    -fx-fill: #333333;
+}
+
+.input-field:focused .text {
+    -fx-fill: #333333;
+}
+
+/* ============================================
+   BOTÕES
+   ============================================ */
+
+.btn-primary {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 30 12 30;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #4CAF50;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #45a049;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #3d8b40;
+}
+
+.btn-menu-item {
+    -fx-font-size: 13px;
+    -fx-padding: 12 15 12 15;
+    -fx-text-fill: #333333;
+    -fx-background-color: transparent;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.btn-menu-item:hover {
+    -fx-background-color: #f5f5f5;
+}
+
+.btn-menu-item:pressed {
+    -fx-background-color: #e8e8e8;
+}
+
+.btn-logout {
+    -fx-font-size: 12px;
+    -fx-padding: 8 16 8 16;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #d32f2f;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.btn-logout:hover {
+    -fx-background-color: #c62828;
+}
+
+.btn-logout-sidebar {
+    -fx-font-size: 12px;
+    -fx-padding: 12 15 12 15;
+    -fx-text-fill: #d32f2f;
+    -fx-background-color: #ffebee;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.btn-logout-sidebar:hover {
+    -fx-background-color: #ffcdd2;
+}
+
+.btn-secondary {
+    -fx-font-size: 12px;
+    -fx-padding: 8 16 8 16;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #2196F3;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #1976D2;
+}
+
+.btn-danger {
+    -fx-font-size: 12px;
+    -fx-padding: 8 16 8 16;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #d32f2f;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #c62828;
+}
+
+.btn-success {
+    -fx-font-size: 14px;
+    -fx-padding: 12 24 12 24;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #4CAF50;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.btn-success:hover {
+    -fx-background-color: #45a049;
+}
+
+/* ============================================
+   MENU CARDS
+   ============================================ */
+
+.menu-card-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.menu-card-button:hover {
+    -fx-background-color: transparent;
+}
+
+.menu-card-button:pressed {
+    -fx-background-color: transparent;
+}
+
+.menu-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-spacing: 10;
+    -fx-cursor: hand;
+    -fx-min-width: 240px;
+    -fx-max-width: 240px;
+    -fx-min-height: 200px;
+    -fx-max-height: 200px;
+    -fx-alignment: CENTER;
+}
+
+.menu-card-button:hover .menu-card {
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(76, 175, 80, 0.2), 8, 0, 0, 2);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.menu-card-icon {
+    -fx-font-size: 56px;
+    -fx-padding: 0 0 10 0;
+    -fx-alignment: CENTER;
+}
+
+.menu-card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-padding: 0 0 5 0;
+    -fx-alignment: CENTER;
+}
+
+.menu-card-desc {
+    -fx-font-size: 13px;
+    -fx-text-fill: #888888;
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-wrap-text: true;
+    -fx-text-alignment: CENTER;
+    -fx-alignment: CENTER;
+    -fx-max-width: 200px;
+}
+
+/* ============================================
+   CONTENT ÁREA PRINCIPAL
+   ============================================ */
+
+.main-content {
+    -fx-background-color: #ffffff;
+}
+
+.content-main {
+    -fx-background-color: #ffffff;
+}
+
+/* ============================================
+   LISTA E TABELAS
+   ============================================ */
+
+.list-view {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-color: #ffffff;
+}
+
+.list-cell {
+    -fx-text-fill: #333333;
+    -fx-padding: 8;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: #ffffff;
+}
+
+.table-view {
+    -fx-border-color: #e0e0e0;
+    -fx-font-size: 12px;
+    -fx-background-color: #ffffff;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f5f5f5;
+    -fx-text-fill: #333333;
+    -fx-font-weight: bold;
+    -fx-border-color: #e0e0e0;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e8f5e9;
+}
+
+/* ============================================
+   SPINNER E COMBOBOX
+   ============================================ */
+
+.spinner {
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-background-color: #ffffff;
+}
+
+.spinner .text-field {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #f5f5f5;
+}
+
+.combo-box {
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+}
+
+.combo-box:focused {
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 2;
+}
+
+.combo-box-popup .list-cell {
+    -fx-padding: 8;
+    -fx-background-color: #ffffff;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: #ffffff;
+}
+
+/* ============================================
+   SEPARATOR
+   ============================================ */
+
+.separator {
+    -fx-padding: 10 0 10 0;
+}
+
+.separator .line {
+    -fx-stroke: #e0e0e0;
+    -fx-stroke-width: 1;
+}
+
+/* ============================================
+   CARDÁPIO - NAVEGAÇÃO
+   ============================================ */
+
+.nav-bar {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333333;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3px 0;
+    -fx-padding: 12 20;
+}
+
+.nav-btn:hover {
+    -fx-background-color: #e8e8e8;
+    -fx-border-color: #4CAF50;
+}
+
+.nav-btn-special {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 4;
+    -fx-padding: 12 20;
+}
+
+.nav-btn-special:hover {
+    -fx-background-color: #45a049;
+}
+
+/* ============================================
+   CARDÁPIO - CARDS DE PRODUTOS
+   ============================================ */
+
+.scroll-pane {
+    -fx-background-color: #ffffff;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #ffffff;
+}
+
+.section-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.product-card-luxury {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.product-card-luxury:hover {
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(76, 175, 80, 0.3), 10, 0, 0, 3);
+}
+
+.product-name-luxury {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-text-alignment: center;
+}
+
+.product-price-luxury {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4CAF50;
+}
+
+.btn-add-cart-luxury {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.btn-add-cart-luxury:hover {
+    -fx-background-color: #45a049;
+}
+
+/* ============================================
+   BUILDER DE PRATOS
+   ============================================ */
+
+.builder-section {
+    -fx-background-color: #f9f9f9;
+    -fx-background-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.builder-step-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.builder-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+}
+
+/* ============================================
+   RESUMO E CHECKOUT
+   ============================================ */
+
+.order-summary {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+}
+
+.checkout-summary {
+    -fx-background-color: #f9f9f9;
+    -fx-background-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.form-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.form-subtitle {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #666666;
+}
+
+/* ============================================
+   TEXT AREA
+   ============================================ */
+
+.text-area {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-border-width: 1;
+}
+
+.text-area .content {
+    -fx-background-color: #ffffff;
+}
+
+.text-area:focused {
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 2;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+.scroll-bar {
+    -fx-background-color: #f5f5f5;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #cccccc;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #999999;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ============================================
+   FORMULÁRIOS
+   ============================================ */
+
+.form-container {
+    -fx-background-color: #f9f9f9;
+    -fx-background-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.filter-box {
+    -fx-background-color: #f5f5f5;
+    -fx-background-radius: 4;
+}
+
+/* ============================================
+   STATUS MESSAGES
+   ============================================ */
+
+.status-success {
+    -fx-background-color: #d4edda;
+    -fx-border-color: #c3e6cb;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-text-fill: #155724;
+}
+
+.status-error {
+    -fx-background-color: #f8d7da;
+    -fx-border-color: #f5c6cb;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-text-fill: #721c24;
+}
+
+/* ============================================
+   STATISTICS CARDS
+   ============================================ */
+
+.stats-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.stats-card:hover {
+    -fx-border-color: #4CAF50;
+    -fx-effect: dropshadow(gaussian, rgba(76, 175, 80, 0.2), 8, 0, 0, 3);
+}

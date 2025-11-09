@@ -1,0 +1,18 @@
+<component name="libraryTable">
+  <library name="openjfx-25_windows-x64_bin-jmods">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/Downloads/jdk-25_windows-x64_bin.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/../../../../javafx-sdk-25" />
+      <root url="file://$PROJECT_DIR$/../../../../javafx-sdk-25" />
+    </SOURCES>
+    <excluded>
+      <root url="file://$PROJECT_DIR$/../../../../javafx-sdk-25" />
+      <root url="jar://$USER_HOME$/Downloads/jdk-25_windows-x64_bin.zip!/" />
+    </excluded>
+    <jarDirectory url="file://$PROJECT_DIR$/../../../../javafx-sdk-25" recursive="false" type="SOURCES" />
+    <jarDirectory url="file://$PROJECT_DIR$/../../../../javafx-sdk-25" recursive="false" type="SOURCES" />
+  </library>
+</component>

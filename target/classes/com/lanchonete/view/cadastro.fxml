@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lanchonete.controller.CadastroController"
+            prefWidth="1400" prefHeight="900"
+            styleClass="root-pane">
+
+    <!-- HEADER -->
+    <top>
+        <VBox styleClass="header-top" spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets top="15" right="25" bottom="15" left="25"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="👥 CADASTRO DE UTILIZADORES" styleClass="header-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnVoltar" text="← VOLTAR AO MENU" styleClass="btn-secondary"
+                        prefWidth="180" prefHeight="40" onAction="#voltar"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTRO -->
+    <center>
+        <SplitPane dividerPositions="0.45" style="-fx-border-color: #e0e0e0;">
+
+            <!-- ========== LADO ESQUERDO: FORMULÁRIO ========== -->
+            <ScrollPane fitToWidth="true" style="-fx-background-color: #ffffff;">
+                <VBox spacing="20" style="-fx-padding: 25;">
+
+                    <!-- TIPO DE UTILIZADOR -->
+                    <VBox spacing="12" styleClass="form-section">
+                        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+
+                        <Label text="🔐 TIPO DE ACESSO" styleClass="section-title"/>
+                        <Separator/>
+
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Selecione o tipo:" styleClass="label-field" prefWidth="130"/>
+                            <ComboBox fx:id="cbTipoUsuario" prefWidth="250" styleClass="input-field"
+                                      promptText="Escolha o tipo de utilizador"/>
+                        </HBox>
+
+                        <Label fx:id="lblDescricaoTipo" wrapText="true"
+                               style="-fx-text-fill: #666; -fx-font-size: 13px; -fx-padding: 10 0 0 0;"/>
+                    </VBox>
+
+                    <!-- DADOS PESSOAIS -->
+                    <VBox spacing="12" styleClass="form-section">
+                        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+
+                        <Label text="📋 DADOS PESSOAIS" styleClass="section-title"/>
+                        <Separator/>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblNome" text="Nome Completo *" styleClass="label-field"/>
+                            <TextField fx:id="tfNome" promptText="Digite o nome completo"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblTelefone" text="Telefone *" styleClass="label-field"/>
+                            <TextField fx:id="tfTelefone" promptText="Ex: 84 123 4567 ou 841234567"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox fx:id="vboxBI" spacing="8" managed="false" visible="false">
+                            <Label fx:id="lblBI" text="BI (Bilhete de Identidade)" styleClass="label-field"/>
+                            <TextField fx:id="tfBI" promptText="12345678901234" styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox fx:id="vboxEndereco" spacing="8" managed="false" visible="false">
+                            <Label fx:id="lblEndereco" text="Endereço" styleClass="label-field"/>
+                            <TextField fx:id="tfEndereco" promptText="Rua, número, bairro, cidade"
+                                       styleClass="input-field"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- DADOS DE ACESSO -->
+                    <VBox fx:id="vboxAcesso" spacing="12" styleClass="form-section"
+                          managed="false" visible="false">
+                        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+
+                        <Label text="🔑 DADOS DE ACESSO" styleClass="section-title"/>
+                        <Separator/>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblUsername" text="Nome de Utilizador *" styleClass="label-field"/>
+                            <TextField fx:id="tfUsername" promptText="username (sem espaços)"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblEmail" text="Email *" styleClass="label-field"/>
+                            <TextField fx:id="tfEmail" promptText="email@example.com"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblSenha" text="Senha *" styleClass="label-field"/>
+                            <PasswordField fx:id="pfSenha" promptText="Mínimo 6 caracteres"
+                                           styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblConfirmaSenha" text="Confirmar Senha *" styleClass="label-field"/>
+                            <PasswordField fx:id="pfConfirmaSenha" promptText="Digite a senha novamente"
+                                           styleClass="input-field"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- DADOS PROFISSIONAIS -->
+                    <VBox fx:id="vboxProfissional" spacing="12" styleClass="form-section"
+                          managed="false" visible="false">
+                        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+
+                        <Label text="💼 DADOS PROFISSIONAIS" styleClass="section-title"/>
+                        <Separator/>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblCargo" text="Cargo/Função *" styleClass="label-field"/>
+                            <TextField fx:id="tfCargo" promptText="Ex: Atendente, Gerente, Administrador"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblSalario" text="Salário Mensal (MT) *" styleClass="label-field"/>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Spinner fx:id="spnSalario" prefWidth="200" editable="true"
+                                         styleClass="input-field"/>
+                                <Label text="MT" style="-fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label fx:id="lblDataAdmissao" text="Data de Admissão *" styleClass="label-field"/>
+                            <DatePicker fx:id="dpDataAdmissao" prefWidth="200" styleClass="input-field"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- BOTÕES DE AÇÃO -->
+                    <HBox spacing="15" alignment="CENTER">
+                        <padding><Insets top="20" bottom="10"/></padding>
+
+                        <Button fx:id="btnCadastrar" text="💾 CADASTRAR"
+                                styleClass="btn-primary"
+                                prefWidth="150" prefHeight="45"
+                                onAction="#cadastrarUsuario"/>
+
+                        <Button fx:id="btnLimpar" text="🔄 LIMPAR"
+                                styleClass="btn-secondary"
+                                prefWidth="150" prefHeight="45"
+                                onAction="#limparCampos"/>
+
+                        <Button fx:id="btnAtualizar" text="✏️ ATUALIZAR"
+                                styleClass="btn-warning"
+                                prefWidth="150" prefHeight="45"
+                                onAction="#atualizarUsuario"
+                                visible="false" managed="false"/>
+                    </HBox>
+
+                    <Label fx:id="lblStatus" textAlignment="CENTER" wrapText="true"
+                           style="-fx-font-size: 14px; -fx-padding: 10;"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- ========== LADO DIREITO: TABELA ========== -->
+            <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: #fafafa;">
+
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📊 UTILIZADORES CADASTRADOS" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="🔄 Atualizar" onAction="#atualizarTabela"
+                            styleClass="btn-secondary" prefWidth="120"/>
+                </HBox>
+
+                <Separator/>
+
+                <!-- FILTROS -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Filtrar por tipo:" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="cbFiltroTipo" prefWidth="150"
+                              promptText="Todos" onAction="#filtrarTabela"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <TextField fx:id="tfPesquisar" promptText="🔍 Pesquisar..."
+                               prefWidth="200" styleClass="input-field"/>
+                </HBox>
+
+                <!-- TABELA -->
+                <TableView fx:id="tblUsuarios" prefHeight="600">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"
+                                     style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colNome" text="Nome" prefWidth="180"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"
+                                     style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colTelefone" text="Telefone" prefWidth="130"/>
+                        <TableColumn fx:id="colEmail" text="Email" prefWidth="180"/>
+                        <TableColumn fx:id="colCargo" text="Cargo" prefWidth="140"/>
+                        <TableColumn fx:id="colSalario" text="Salário (MT)" prefWidth="120"
+                                     style="-fx-alignment: CENTER_RIGHT;"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="80"
+                                     style="-fx-alignment: CENTER;"/>
+                    </columns>
+                </TableView>
+
+                <!-- ESTATÍSTICAS -->
+                <HBox spacing="30" alignment="CENTER" style="-fx-padding: 15; -fx-background-color: #fff; -fx-border-color: #ddd; -fx-border-radius: 5;">
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Total" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        <Label fx:id="lblTotalUsuarios" text="0"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+                    </VBox>
+
+                    <Separator orientation="VERTICAL"/>
+
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Clientes" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        <Label fx:id="lblTotalClientes" text="0"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                    </VBox>
+
+                    <Separator orientation="VERTICAL"/>
+
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Funcionários" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        <Label fx:id="lblTotalFuncionarios" text="0"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #FF9800;"/>
+                    </VBox>
+
+                    <Separator orientation="VERTICAL"/>
+
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Admins" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        <Label fx:id="lblTotalAdmins" text="0"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #9C27B0;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- AÇÕES NA TABELA -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="✏️ Editar Selecionado" onAction="#editarSelecionado"
+                            styleClass="btn-warning" prefWidth="180"/>
+                    <Button text="🗑️ Remover Selecionado" onAction="#removerSelecionado"
+                            styleClass="btn-danger" prefWidth="180"/>
+                    <Button text="🔄 Ativar/Desativar" onAction="#toggleStatus"
+                            styleClass="btn-secondary" prefWidth="180"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER" spacing="20">
+            <padding><Insets top="12" right="25" bottom="12" left="25"/></padding>
+            <Label text="💡 Dica: Campos com * são obrigatórios"
+                   style="-fx-text-fill: #999; -fx-font-size: 12px;"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="📞 Suporte: +258 84 123 4567"
+                   style="-fx-text-fill: #999; -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

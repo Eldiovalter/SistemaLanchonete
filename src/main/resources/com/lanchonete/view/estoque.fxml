@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lanchonete.controller.EstoqueController"
+            prefWidth="1200" prefHeight="700"
+            styleClass="root-pane">
+
+    <!-- HEADER -->
+    <top>
+        <HBox styleClass="header-top" spacing="20" alignment="CENTER_LEFT">
+            <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+            <Label text="DOCES E SALGADOS" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Voltar" onAction="#voltarMenu" styleClass="btn-secondary"/>
+            <Button text="🔓 Sair" onAction="#sair" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="0">
+            <!-- SIDEBAR -->
+            <VBox styleClass="sidebar" spacing="10" prefWidth="240">
+                <padding><Insets top="25" right="20" bottom="25" left="20"/></padding>
+                <Label text="GESTÃO" styleClass="sidebar-title"/>
+                <Separator styleClass="sidebar-separator"/>
+                <Button text="📋 Cardápio" onAction="#abrirCardapio" styleClass="btn-menu-item" maxWidth="Infinity"/>
+                <Button text="📦 Estoque" styleClass="btn-menu-item" maxWidth="Infinity" disable="true"/>
+                <Button text="👤 Cadastro" onAction="#abrirCadastro" styleClass="btn-menu-item" maxWidth="Infinity"/>
+                <Button text="💳 Pagamento" onAction="#abrirPagamento" styleClass="btn-menu-item" maxWidth="Infinity"/>
+                <Button text="📜 Histórico" onAction="#abrirHistorico" styleClass="btn-menu-item" maxWidth="Infinity"/>
+                <Button text="🪑 Reservas" onAction="#abrirReservas" styleClass="btn-menu-item" maxWidth="Infinity"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Separator styleClass="sidebar-separator"/>
+                <Button text="🚪 Logout" onAction="#sair" styleClass="btn-logout-sidebar" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- MAIN CONTENT -->
+            <VBox HBox.hgrow="ALWAYS" spacing="20" styleClass="main-content">
+                <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+                <!-- TÍTULO -->
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Gestão de Estoque" styleClass="content-title"/>
+                        <Label text="Controle de produtos disponíveis no cardápio" styleClass="content-subtitle"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="➕ Novo Item" onAction="#novoItem" styleClass="btn-primary"/>
+                </HBox>
+
+                <!-- FORMULÁRIO DE CADASTRO -->
+                <VBox spacing="15" styleClass="form-container">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                    <GridPane hgap="15" vgap="15">
+                        <!-- Linha 1 -->
+                        <Label text="Nome do Produto:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtNome" promptText="Ex: Pizza Margherita" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250"/>
+
+                        <Label text="Categoria:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="cbCategoria" promptText="Selecione" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="200">
+                            <items>
+                                <javafx.collections.FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Salgados"/>
+                                    <String fx:value="Doces"/>
+                                    <String fx:value="Bebidas"/>
+                                    <String fx:value="Massas"/>
+                                    <String fx:value="Lanches"/>
+                                </javafx.collections.FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <!-- Linha 2 -->
+                        <Label text="Quantidade:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Spinner fx:id="spnQuantidade" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="120" editable="true"/>
+
+                        <Label text="Preço (MT):" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <TextField fx:id="txtPreco" promptText="0.00" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="150"/>
+
+                        <!-- Linha 3 - Campos condicionais para Salgados -->
+                        <VBox fx:id="vboxRecheios" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" visible="false" managed="false">
+                            <Label text="Recheios disponíveis:"/>
+                            <TextField fx:id="txtRecheios" promptText="Ex: Queijo, Presunto, Frango"/>
+                        </VBox>
+
+                        <VBox fx:id="vboxBordas" spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="2" GridPane.columnSpan="2" visible="false" managed="false">
+                            <Label text="Bordas disponíveis:"/>
+                            <TextField fx:id="txtBordas" promptText="Ex: Catupiry, Cheddar"/>
+                        </VBox>
+                        </GridPane>
+
+                    <!-- Botões de ação -->
+                    <HBox spacing="15" alignment="CENTER_RIGHT">
+                        <padding><Insets top="10"/></padding>
+                        <Button text="➕ Cadastrar" onAction="#cadastrarProduto" styleClass="btn-success"/>
+                        <Button text="✏️ Atualizar" onAction="#atualizarProduto" styleClass="btn-primary"/>
+                        <Button text="🗑️ Excluir" onAction="#excluirProduto" styleClass="btn-danger"/>
+                        <Button text="🔄 Limpar" onAction="#limparCampos" styleClass="btn-secondary"/>
+                    </HBox>
+                </VBox>
+
+                <!-- FILTROS -->
+                <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-box">
+                    <padding><Insets top="10" right="15" bottom="10" left="15"/></padding>
+                    <Label text="🔍 Buscar:"/>
+                    <TextField fx:id="txtBuscar" promptText="Digite o nome do produto..." prefWidth="300"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblTotalProdutos" text="Total: 0 produtos" styleClass="info-label"/>
+                </HBox>
+
+                <!-- TABELA -->
+                <TableView fx:id="tblProdutos" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colNome" text="Produto" prefWidth="200"/>
+                        <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="120"/>
+                        <TableColumn fx:id="colRecheios" text="Recheios" prefWidth="150"/>
+                        <TableColumn fx:id="colBordas" text="Bordas" prefWidth="150"/>
+                        <TableColumn fx:id="colQuantidade" text="Quantidade" prefWidth="100"/>
+                        <TableColumn fx:id="colPreco" text="Preço (MT)" prefWidth="100"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

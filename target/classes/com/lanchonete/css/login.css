@@ -1,0 +1,106 @@
+/* VARIÁVEIS DE CORES */
+.root-pane {
+    -fx-background-color: #ffffff;
+}
+
+/* CONTAINER PRINCIPAL */
+.login-container {
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+/* TIPOGRAFIA - TÍTULO */
+.app-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.app-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #888888;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+/* SEPARADOR */
+.separator {
+    -fx-padding: 10 0 10 0;
+}
+
+.separator .line {
+    -fx-stroke: #e0e0e0;
+    -fx-stroke-width: 1;
+}
+
+/* FORM CONTAINER */
+.form-container {
+    -fx-spacing: 12;
+}
+
+/* LABELS */
+.label-field {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+/* INPUTS */
+.input-field {
+    -fx-font-size: 13px;
+    -fx-padding: 12 15 12 15;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI", Arial;
+}
+
+.input-field:focused {
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 2;
+    -fx-background-color: #ffffff;
+}
+
+.input-field:prompt-text-visible {
+    -fx-text-fill: #cccccc;
+}
+
+/* BOTÃO PRIMARY */
+.btn-primary {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 30 12 30;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #4CAF50;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #45a049;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #3d8b40;
+}
+
+/* STATUS LABEL */
+.status-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #d32f2f;
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-text-alignment: center;
+}
+
+/* FOOTER */
+.footer-label {
+    -fx-font-size: 10px;
+    -fx-text-fill: #999999;
+    -fx-font-family: "Segoe UI", Arial;
+}

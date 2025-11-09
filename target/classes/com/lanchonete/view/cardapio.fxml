@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lanchonete.controller.CardapioController"
+            prefWidth="1400" prefHeight="800"
+            styleClass="root-pane">
+
+    <!-- HEADER -->
+    <top>
+        <VBox>
+            <!-- Barra Superior -->
+            <HBox styleClass="header-top" spacing="20" alignment="CENTER_LEFT">
+                <padding><Insets top="20" right="30" bottom="20" left="30"/></padding>
+
+                <VBox spacing="3">
+                    <Label text="DOCES E SALGADOS" styleClass="header-title"/>
+                    <Label text="Cardápio Gourmet" style="-fx-text-fill: #FFD700; -fx-font-size: 14px;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="🛒 Carrinho" onAction="#verCarrinho" styleClass="btn-primary"/>
+                <Label fx:id="lblItensCarrinho" text="0 itens"
+                       style="-fx-text-fill: #4CAF50; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                <Separator orientation="VERTICAL" prefHeight="30"/>
+
+                <Button text="← Menu" onAction="#voltarMenu" styleClass="btn-secondary"/>
+                <Button text="🔓 Sair" onAction="#sair" styleClass="btn-logout"/>
+            </HBox>
+
+            <!-- Barra de Navegação -->
+            <HBox styleClass="nav-bar" spacing="10" alignment="CENTER">
+                <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+
+                <Button text="🥤 BEBIDAS" onAction="#mostrarBebidas"
+                        styleClass="nav-btn" maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="45"/>
+                <Button text="🥟 SALGADOS" onAction="#mostrarSalgados"
+                        styleClass="nav-btn" maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="45"/>
+                <Button text="🍰 DOCES" onAction="#mostrarDoces"
+                        styleClass="nav-btn" maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="45"/>
+                <Button text="🍴 MONTE SEU PRATO" onAction="#montarPrato"
+                        styleClass="nav-btn-special" maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="45"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <!-- ====== VIEW BEBIDAS ====== -->
+            <ScrollPane fx:id="scrollBebidas" fitToWidth="true" fitToHeight="true"
+                        managed="false" visible="false" styleClass="scroll-pane">
+                <VBox spacing="25" styleClass="content-main">
+                    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="🥤 Nossas Bebidas" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Filtrar:"/>
+                        <ComboBox fx:id="cbFiltroBebida" promptText="Todas" prefWidth="180"/>
+                    </HBox>
+
+                    <FlowPane fx:id="flowBebidas" hgap="20" vgap="20" prefWrapLength="1300"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- ====== VIEW SALGADOS ====== -->
+            <ScrollPane fx:id="scrollSalgados" fitToWidth="true" fitToHeight="true"
+                        managed="false" visible="false" styleClass="scroll-pane">
+                <VBox spacing="25" styleClass="content-main">
+                    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="🥟 Nossos Salgados" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Filtrar:"/>
+                        <ComboBox fx:id="cbFiltroSalgado" promptText="Todos" prefWidth="180"/>
+                    </HBox>
+
+                    <FlowPane fx:id="flowSalgados" hgap="20" vgap="20" prefWrapLength="1300"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- ====== VIEW DOCES ====== -->
+            <ScrollPane fx:id="scrollDoces" fitToWidth="true" fitToHeight="true"
+                        managed="false" visible="false" styleClass="scroll-pane">
+                <VBox spacing="25" styleClass="content-main">
+                    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="🍰 Nossos Doces" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Filtrar:"/>
+                        <ComboBox fx:id="cbFiltroDoce" promptText="Todos" prefWidth="180"/>
+                    </HBox>
+
+                    <FlowPane fx:id="flowDoces" hgap="20" vgap="20" prefWrapLength="1300"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- ====== VIEW MONTE SEU PRATO ====== -->
+            <ScrollPane fx:id="scrollMontarPrato" fitToWidth="true" fitToHeight="true"
+                        managed="false" visible="false" styleClass="scroll-pane">
+                <VBox spacing="30" styleClass="content-main">
+                    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                    <VBox spacing="10" alignment="CENTER">
+                        <Label text="🍴 Monte Seu Prato Personalizado" styleClass="section-title"/>
+                        <Label text="Crie sua combinação perfeita!"
+                               style="-fx-text-fill: #999; -fx-font-size: 16px;"/>
+                    </VBox>
+
+                    <!-- ETAPA 1: BASE -->
+                    <VBox spacing="15" styleClass="builder-section">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                        <Label text="ETAPA 1: Escolha a Base" styleClass="builder-step-title"/>
+                        <Separator/>
+
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Tipo:" prefWidth="100"/>
+                            <ComboBox fx:id="cbTipoBase" promptText="Selecione..."
+                                      prefWidth="200" onAction="#carregarBases"/>
+
+                            <Label text="Tamanho:" prefWidth="100"/>
+                            <ComboBox fx:id="cbTamanhoBase" promptText="Selecione..."
+                                      prefWidth="200" onAction="#atualizarPreco"/>
+                        </HBox>
+
+                        <FlowPane fx:id="flowBases" hgap="15" vgap="15" prefWrapLength="1200"/>
+                    </VBox>
+
+                    <!-- ETAPA 2: RECHEIOS -->
+                    <VBox spacing="15" styleClass="builder-section">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                        <HBox spacing="10">
+                            <Label text="ETAPA 2: Escolha os Recheios" styleClass="builder-step-title"/>
+                            <Label fx:id="lblRecheiosSelecionados" text="(0/3 selecionados)"
+                                   style="-fx-text-fill: #4CAF50;"/>
+                        </HBox>
+                        <Separator/>
+
+                        <FlowPane fx:id="flowRecheios" hgap="15" vgap="15" prefWrapLength="1200"/>
+                    </VBox>
+
+                    <!-- ETAPA 3: MOLHOS -->
+                    <VBox spacing="15" styleClass="builder-section">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                        <Label text="ETAPA 3: Molhos e Temperos" styleClass="builder-step-title"/>
+                        <Separator/>
+
+                        <FlowPane fx:id="flowMolhos" hgap="15" vgap="15" prefWrapLength="1200"/>
+                    </VBox>
+
+                    <!-- ETAPA 4: BORDAS -->
+                    <VBox spacing="15" styleClass="builder-section">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                        <Label text="ETAPA 4: Bordas Especiais (Opcional)" styleClass="builder-step-title"/>
+                        <Separator/>
+
+                        <FlowPane fx:id="flowBordas" hgap="15" vgap="15" prefWrapLength="1200"/>
+                    </VBox>
+
+                    <!-- ETAPA 5: ACOMPANHAMENTOS -->
+                    <VBox spacing="15" styleClass="builder-section">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                        <Label text="ETAPA 5: Acompanhamentos" styleClass="builder-step-title"/>
+                        <Separator/>
+
+                        <FlowPane fx:id="flowAcompanhamentos" hgap="15" vgap="15" prefWrapLength="1200"/>
+                    </VBox>
+
+                    <!-- RESUMO -->
+                    <VBox spacing="20" styleClass="order-summary">
+                        <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+
+                        <Label text="📋 Resumo do Seu Pedido" styleClass="builder-step-title"/>
+                        <Separator/>
+
+                        <VBox fx:id="vboxResumo" spacing="10"/>
+
+                        <Separator/>
+
+                        <GridPane hgap="20" vgap="10">
+                            <Label text="Subtotal:" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                                   style="-fx-font-size: 14px;"/>
+                            <Label fx:id="lblSubtotal" text="0.00 MT" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+
+                            <Label text="Adicionais:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                                   style="-fx-font-size: 14px;"/>
+                            <Label fx:id="lblAdicionais" text="0.00 MT" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+
+                            <Label text="TOTAL:" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                            <Label fx:id="lblTotalPersonalizado" text="0.00 MT" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                        </GridPane>
+
+                        <HBox spacing="15" alignment="CENTER">
+                            <Button text="🗑️ Limpar Tudo" onAction="#limparPersonalizacao"
+                                    styleClass="btn-secondary" prefWidth="180"/>
+                            <Button text="🛒 Adicionar ao Carrinho" onAction="#adicionarPersonalizado"
+                                    styleClass="btn-primary" prefWidth="250"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- ====== VIEW CARRINHO ====== -->
+            <ScrollPane fx:id="scrollCarrinho" fitToWidth="true" fitToHeight="true"
+                        managed="false" visible="false" styleClass="scroll-pane">
+                <VBox spacing="25" styleClass="content-main">
+                    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="🛒 Seu Carrinho" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="🗑️ Limpar Carrinho" onAction="#limparCarrinho" styleClass="btn-danger"/>
+                    </HBox>
+
+                    <!-- LISTA DE ITENS -->
+                    <VBox fx:id="vboxItensCarrinho" spacing="15"/>
+
+                    <!-- RESUMO FINAL -->
+                    <VBox spacing="20" styleClass="checkout-summary">
+                        <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+                        <Label text="Resumo do Pedido" styleClass="form-title"/>
+                        <Separator/>
+
+                        <GridPane hgap="20" vgap="15">
+                            <Label text="Subtotal:" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                                   prefWidth="200" style="-fx-font-size: 16px;"/>
+                            <Label fx:id="lblSubtotalCarrinho" text="0.00 MT" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+
+                            <Label text="Taxa de Serviço (10%):" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                                   style="-fx-font-size: 16px;"/>
+                            <Label fx:id="lblTaxaServico" text="0.00 MT" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+
+                            <Separator GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+
+                            <Label text="TOTAL:" GridPane.columnIndex="0" GridPane.rowIndex="3"
+                                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+                            <Label fx:id="lblTotalFinal" text="0.00 MT" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                        </GridPane>
+
+                        <Separator/>
+
+                        <!-- OBSERVAÇÕES -->
+                        <VBox spacing="10">
+                            <Label text="Observações do Pedido:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                            <TextArea fx:id="txtObservacoes"
+                                      promptText="Alguma observação especial? (Ex: sem cebola, bem passado...)"
+                                      prefRowCount="3"/>
+                        </VBox>
+
+                        <HBox spacing="15" alignment="CENTER">
+                            <Button text="← Continuar Comprando" onAction="#continuarComprando"
+                                    styleClass="btn-secondary" prefWidth="220"/>
+                            <Button text="💳 Finalizar Pedido" onAction="#finalizarPedido"
+                                    styleClass="btn-success" prefWidth="250" prefHeight="45"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </StackPane>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER" spacing="30">
+            <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+
+            <Label text="📞 +258 84 123 4567" style="-fx-text-fill: #999;"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="📍 Av. Principal, Maputo" style="-fx-text-fill: #999;"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="⏰ Seg-Dom: 10h-23h" style="-fx-text-fill: #999;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="© 2025 Doces e Salgados" style="-fx-text-fill: #666;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lanchonete.controller.PagamentoController"
+            prefWidth="1400" prefHeight="800"
+            styleClass="root-pane">
+
+    <!-- HEADER -->
+    <top>
+        <VBox>
+            <HBox styleClass="header-top" spacing="20" alignment="CENTER_LEFT">
+                <padding><Insets top="20" right="30" bottom="20" left="30"/></padding>
+
+                <VBox spacing="3">
+                    <Label text="DOCES E SALGADOS" styleClass="header-title"/>
+                    <Label text="Sistema de Pagamentos" style="-fx-text-fill: #FFD700; -fx-font-size: 14px;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <VBox alignment="CENTER_RIGHT" spacing="4">
+                    <Label fx:id="lblUsuario" text="Bem-vindo!" styleClass="user-welcome"/>
+                    <Label fx:id="lblTipoUsuario" text="Tipo: " styleClass="user-type"/>
+                </VBox>
+
+                <Button text="← Menu" onAction="#voltarMenu" styleClass="btn-secondary"/>
+                <Button text="🔓 Sair" onAction="#sair" styleClass="btn-logout"/>
+            </HBox>
+
+            <!-- Barra de Navegação/Filtros -->
+            <HBox styleClass="nav-bar" spacing="15" alignment="CENTER_LEFT">
+                <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+
+                <Label text="Filtrar por Status:" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button text="Todos" onAction="#filtrarTodos" styleClass="filter-btn" prefWidth="120"/>
+                <Button text="Pendentes" onAction="#filtrarPendentes" styleClass="filter-btn-warning" prefWidth="120"/>
+                <Button text="Finalizados" onAction="#filtrarFinalizados" styleClass="filter-btn-success" prefWidth="120"/>
+                <Button text="Cancelados" onAction="#filtrarCancelados" styleClass="filter-btn-danger" prefWidth="120"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="lblTotalPedidos" text="Total de Pedidos: 0"
+                       style="-fx-text-fill: #4CAF50; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                <Button text="🔄 Atualizar" onAction="#atualizarLista" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <center>
+        <HBox spacing="0">
+            <!-- LISTA DE PEDIDOS -->
+            <VBox HBox.hgrow="ALWAYS" spacing="20" styleClass="content-main">
+                <padding><Insets top="30" right="25" bottom="30" left="30"/></padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📋 Pedidos Recentes" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtBuscar" promptText="🔍 Buscar por ID ou Cliente..."
+                               prefWidth="250" onKeyReleased="#buscarPedido"/>
+                </HBox>
+
+                <!-- Tabela de Pedidos -->
+                <TableView fx:id="tabelaPedidos" VBox.vgrow="ALWAYS" styleClass="table-view">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                        <TableColumn fx:id="colData" text="Data/Hora" prefWidth="150"/>
+                        <TableColumn fx:id="colCliente" text="Cliente" prefWidth="180"/>
+                        <TableColumn fx:id="colItens" text="Itens" prefWidth="250"/>
+                        <TableColumn fx:id="colTotal" text="Total (MT)" prefWidth="120"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="130"/>
+                        <TableColumn fx:id="colAcoes" text="Ações" prefWidth="180"/>
+                    </columns>
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="15">
+                            <Label text="📦" style="-fx-font-size: 60px;"/>
+                            <Label text="Nenhum pedido encontrado" style="-fx-text-fill: #999; -fx-font-size: 16px;"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- PAINEL LATERAL - DETALHES DO PEDIDO -->
+            <VBox fx:id="painelDetalhes" spacing="20" styleClass="details-panel"
+                  prefWidth="400" visible="false" managed="false">
+                <padding><Insets top="30" right="25" bottom="30" left="25"/></padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="📄 Detalhes do Pedido" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="✖" onAction="#fecharDetalhes"
+                            style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px;"/>
+                </HBox>
+
+                <Separator/>
+
+                <!-- Informações do Pedido -->
+                <VBox spacing="12" styleClass="info-box">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+                    <HBox spacing="10">
+                        <Label text="Pedido #" style="-fx-text-fill: #999; -fx-font-size: 12px;"/>
+                        <Label fx:id="lblDetalhePedidoId" text="-"
+                               style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Label text="📅 Data:" style="-fx-text-fill: #999; -fx-font-size: 12px; -fx-min-width: 80px;"/>
+                        <Label fx:id="lblDetalheData" text="-" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Label text="👤 Cliente:" style="-fx-text-fill: #999; -fx-font-size: 12px; -fx-min-width: 80px;"/>
+                        <Label fx:id="lblDetalheCliente" text="-" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Label text="📊 Status:" style="-fx-text-fill: #999; -fx-font-size: 12px; -fx-min-width: 80px;"/>
+                        <Label fx:id="lblDetalheStatus" text="-"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 3 10 3 10; -fx-background-radius: 5;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Itens do Pedido -->
+                <VBox spacing="10">
+                    <Label text="📦 Itens do Pedido" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    <ScrollPane fitToWidth="true" prefHeight="250" styleClass="scroll-pane">
+                        <VBox fx:id="vboxDetalhesItens" spacing="8" style="-fx-padding: 5;"/>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- Observações -->
+                <VBox spacing="8">
+                    <Label text="📝 Observações" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtDetalheObservacoes" editable="false"
+                              wrapText="true" prefRowCount="3"
+                              style="-fx-control-inner-background: rgba(255,255,255,0.05); -fx-text-fill: white;"/>
+                </VBox>
+
+                <!-- Totais -->
+                <VBox spacing="10" styleClass="totals-box">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+                    <HBox spacing="10">
+                        <Label text="Subtotal:" style="-fx-text-fill: #999;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblDetalheSubtotal" text="0.00 MT"
+                               style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Label text="Taxa de Serviço:" style="-fx-text-fill: #999;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblDetalheTaxa" text="0.00 MT"
+                               style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox spacing="10">
+                        <Label text="TOTAL:" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblDetalheTotal" text="0.00 MT"
+                               style="-fx-text-fill: #FFD700; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Ações -->
+                <VBox spacing="10">
+                    <Button fx:id="btnFinalizarPagamento" text="✅ Finalizar Pagamento"
+                            onAction="#finalizarPagamento" styleClass="btn-success"
+                            maxWidth="Infinity" prefHeight="40"/>
+
+                    <Button fx:id="btnCancelarPedido" text="❌ Cancelar Pedido"
+                            onAction="#cancelarPedido" styleClass="btn-danger"
+                            maxWidth="Infinity" prefHeight="40"/>
+
+                    <Button text="🖨️ Imprimir Recibo" onAction="#imprimirRecibo"
+                            styleClass="btn-secondary" maxWidth="Infinity" prefHeight="40"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER" spacing="30">
+            <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+
+            <Label text="💰 Total Pendente:" style="-fx-text-fill: #999;"/>
+            <Label fx:id="lblTotalPendente" text="0.00 MT"
+                   style="-fx-text-fill: #FFA500; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Separator orientation="VERTICAL"/>
+
+            <Label text="✅ Total Finalizado:" style="-fx-text-fill: #999;"/>
+            <Label fx:id="lblTotalFinalizado" text="0.00 MT"
+                   style="-fx-text-fill: #4CAF50; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="© 2025 Doces e Salgados" style="-fx-text-fill: #666;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

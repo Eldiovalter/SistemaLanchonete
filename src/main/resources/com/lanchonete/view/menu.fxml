@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lanchonete.controller.MenuController"
+            prefWidth="1200" prefHeight="700"
+            styleClass="root-pane">
+
+    <!-- HEADER -->
+    <top>
+        <HBox styleClass="header-top" spacing="20" alignment="CENTER_LEFT">
+            <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+
+            <!-- Logotipo textual -->
+            <Label text="DOCES E SALGADOS" styleClass="header-title"/>
+
+            <!-- Informações do usuário logado -->
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="4">
+                <Label fx:id="bemVindoLabel" text="Bem-vindo!" styleClass="user-welcome"/>
+                <Label fx:id="lblTipoUsuario" text="Tipo: " styleClass="user-type"/>
+            </VBox>
+
+            <Button text="🔓 Sair" onAction="#sair" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR + CONTEÚDO -->
+    <center>
+        <HBox>
+            <!-- SIDEBAR -->
+            <VBox styleClass="sidebar" spacing="10" prefWidth="240">
+                <padding><Insets top="25" right="20" bottom="25" left="20"/></padding>
+
+                <Label text="MENU" styleClass="sidebar-title"/>
+                <Separator styleClass="sidebar-separator"/>
+
+                <!-- BOTÕES - Cada um será habilitado/desabilitado conforme perfil -->
+                <Button fx:id="btnCardapio" text="📋 Cardápio" onAction="#abrirCardapio"
+                        styleClass="btn-menu-item" maxWidth="Infinity"/>
+
+                <Button fx:id="btnEstoque" text="📦 Estoque" onAction="#abrirEstoque"
+                        styleClass="btn-menu-item" maxWidth="Infinity"/>
+
+                <Button fx:id="btnCadastro" text="👤 Cadastro" onAction="#abrirCadastro"
+                        styleClass="btn-menu-item" maxWidth="Infinity"/>
+
+                <Button fx:id="btnPagamento" text="💳 Pagamento" onAction="#abrirPagamentos"
+                        styleClass="btn-menu-item" maxWidth="Infinity"/>
+
+                <Button fx:id="btnHistorico" text="📜 Histórico" onAction="#abrirHistorico"
+                        styleClass="btn-menu-item" maxWidth="Infinity"/>
+
+                <Button fx:id="btnReservas" text="🪑 Reservas" onAction="#abrirReservas"
+                        styleClass="btn-menu-item" maxWidth="Infinity"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Separator styleClass="sidebar-separator"/>
+                <Button text="🚪 Logout" onAction="#sair" styleClass="btn-logout-sidebar" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- MAIN CONTENT -->
+            <VBox HBox.hgrow="ALWAYS" styleClass="main-content" spacing="40" alignment="CENTER">
+                <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+                <VBox spacing="8" alignment="CENTER">
+                    <Label text="Bem-vindo ao Sistema de Lanchonete" styleClass="content-title"/>
+                    <Label text="Selecione uma opção no menu lateral ou clique nos cards abaixo" styleClass="content-subtitle"/>
+                </VBox>
+
+                <!-- PRIMEIRA LINHA DE CARDS -->
+                <HBox spacing="30" alignment="CENTER">
+                    <!-- CARD CARDÁPIO (Apenas CLIENTE) -->
+                    <Button fx:id="btnCardapioCard" styleClass="menu-card-button" onAction="#abrirCardapio">
+                        <graphic>
+                            <VBox styleClass="menu-card" spacing="8" alignment="CENTER">
+                                <padding><Insets top="35" right="30" bottom="35" left="30"/></padding>
+                                <Label text="📋" styleClass="menu-card-icon"/>
+                                <Label text="Cardápio" styleClass="menu-card-title"/>
+                                <Label text="Visualize nossos produtos" styleClass="menu-card-desc" wrapText="true"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+
+                    <!-- CARD ESTOQUE (FUNCIONÁRIO, ADMIN) -->
+                    <Button fx:id="btnEstoqueCard" styleClass="menu-card-button" onAction="#abrirEstoque">
+                        <graphic>
+                            <VBox styleClass="menu-card" spacing="8" alignment="CENTER">
+                                <padding><Insets top="35" right="30" bottom="35" left="30"/></padding>
+                                <Label text="📦" styleClass="menu-card-icon"/>
+                                <Label text="Estoque" styleClass="menu-card-title"/>
+                                <Label text="Controle de produtos" styleClass="menu-card-desc" wrapText="true"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+
+                    <!-- CARD PAGAMENTO (FUNCIONÁRIO, ADMIN) -->
+                    <Button fx:id="btnPagamentoCard" styleClass="menu-card-button" onAction="#abrirPagamentos">
+                        <graphic>
+                            <VBox styleClass="menu-card" spacing="8" alignment="CENTER">
+                                <padding><Insets top="35" right="30" bottom="35" left="30"/></padding>
+                                <Label text="💳" styleClass="menu-card-icon"/>
+                                <Label text="Pagamentos" styleClass="menu-card-title"/>
+                                <Label text="Processe transações" styleClass="menu-card-desc" wrapText="true"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+                </HBox>
+
+                <!-- SEGUNDA LINHA DE CARDS -->
+                <HBox spacing="30" alignment="CENTER">
+                    <!-- CARD HISTÓRICO (ADMIN) -->
+                    <Button fx:id="btnHistoricoCard" styleClass="menu-card-button" onAction="#abrirHistorico">
+                        <graphic>
+                            <VBox styleClass="menu-card" spacing="8" alignment="CENTER">
+                                <padding><Insets top="35" right="30" bottom="35" left="30"/></padding>
+                                <Label text="📜" styleClass="menu-card-icon"/>
+                                <Label text="Histórico" styleClass="menu-card-title"/>
+                                <Label text="Relatório de operações" styleClass="menu-card-desc" wrapText="true"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+
+                    <!-- CARD RESERVAS (ADMIN) -->
+                    <Button fx:id="btnReservasCard" styleClass="menu-card-button" onAction="#abrirReservas">
+                        <graphic>
+                            <VBox styleClass="menu-card" spacing="8" alignment="CENTER">
+                                <padding><Insets top="35" right="30" bottom="35" left="30"/></padding>
+                                <Label text="🪑" styleClass="menu-card-icon"/>
+                                <Label text="Reservas" styleClass="menu-card-title"/>
+                                <Label text="Gerencie reservas" styleClass="menu-card-desc" wrapText="true"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+
+                    <!-- CARD CADASTRO (ADMIN) -->
+                    <Button fx:id="btnCadastroCard" styleClass="menu-card-button" onAction="#abrirCadastro">
+                        <graphic>
+                            <VBox styleClass="menu-card" spacing="8" alignment="CENTER">
+                                <padding><Insets top="35" right="30" bottom="35" left="30"/></padding>
+                                <Label text="👤" styleClass="menu-card-icon"/>
+                                <Label text="Cadastro" styleClass="menu-card-title"/>
+                                <Label text="Gerenciar usuários" styleClass="menu-card-desc" wrapText="true"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
